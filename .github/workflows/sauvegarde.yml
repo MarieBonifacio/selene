@@ -44,7 +44,7 @@ jobs:
         if: steps.cfg.outputs.ok == 'true'
         with:
           persist-credentials: false
-      - uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         if: steps.cfg.outputs.ok == 'true'
         with:
           version: 2.118.0 # la même que Compte, Assistant et Passeur
@@ -54,7 +54,7 @@ jobs:
       - name: Vider et chiffrer
         if: steps.cfg.outputs.ok == 'true'
         run: bash scripts/sauvegarde.sh "$RUNNER_TEMP/sauvegarde"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.cfg.outputs.ok == 'true'
         with:
           name: selene-base
